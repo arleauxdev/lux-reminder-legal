@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eliminación de Cuenta - Lux Reminder</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.65; color: #1f1f29; max-width: 720px; margin: 0 auto; padding: 32px 20px; background: #faf9fe; }
+    .card { background: #ffffff; border-radius: 16px; padding: 26px; box-shadow: 0 4px 18px rgba(74, 20, 140, 0.08); }
+    h1 { color: #4a148c; margin-top: 0; }
+    h2 { color: #6200ea; font-size: 1.15rem; margin-top: 22px; }
+    label { display: block; font-weight: 600; margin-top: 14px; font-size: 0.95rem; }
+    input, textarea { width: 100%; box-sizing: border-box; padding: 11px 12px; margin-top: 6px; border: 1px solid #d1c4e9; border-radius: 10px; font-size: 0.95rem; }
+    button { margin-top: 18px; width: 100%; padding: 14px; border: none; border-radius: 999px; background: linear-gradient(135deg, #6200ea, #9c27b0); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Solicitud de Eliminación de Cuenta — Lux Reminder</h1>
+    <p><strong>Desarrollador:</strong> Arleux Dev &nbsp;|&nbsp; <strong>App:</strong> Lux Reminder (<code>com.arleuxdev.luxreminder</code>)</p>
+    <p>Si vinculaste tu cuenta de Google en <strong>Lux Reminder</strong> y deseas eliminar tu cuenta junto con todos tus datos en la nube, sigue estos pasos:</p>
+
+    <h2>Pasos para solicitar la eliminación</h2>
+    <ol>
+      <li>Completa el formulario inferior con el correo de Google y el <code>@usuario</code> registrados en la app, o envía un correo directo a <a href="mailto:arleuxdev@gmail.com">arleuxdev@gmail.com</a> con el asunto <em>"Eliminar cuenta Lux Reminder"</em>.</li>
+      <li>Procesaremos tu solicitud en un plazo máximo de <strong>15 días hábiles</strong> y te enviaremos confirmación por correo electrónico.</li>
+    </ol>
+
+    <h2>¿Qué datos se eliminan y qué se conserva?</h2>
+    <ul>
+      <li><strong>Se elimina de forma permanente:</strong> Tu perfil de usuario, tu reserva de <code>@usuario</code>, tu correo asociado en Firebase Authentication, tus recordatorios sincronizados, tus vínculos con otros usuarios, las redes privadas que hayas creado y tus notas de voz o evidencias almacenadas en Firebase Storage.</li>
+      <li><strong>Nota sobre suscripciones:</strong> Eliminar tu cuenta en Lux Reminder no cancela automáticamente una suscripción activa en Google Play. Debes cancelarla desde <em>Google Play Store → Pagos y suscripciones</em>. Google conserva únicamente los comprobantes de facturación exigidos por ley.</li>
+    </ul>
+
+    <form onsubmit="enviarSolicitud(event)">
+      <label for="email">Correo electrónico de Google vinculado *</label>
+      <input type="email" id="email" required placeholder="tu.correo@gmail.com" />
+
+      <label for="username">Tu @usuario en Lux Reminder (opcional)</label>
+      <input type="text" id="username" placeholder="@tu_usuario" />
+
+      <label for="notes">Comentarios adicionales (opcional)</label>
+      <textarea id="notes" rows="3" placeholder="Indica si deseas borrar solo ciertos datos o toda la cuenta"></textarea>
+
+      <button type="submit">Generar correo de solicitud de eliminación</button>
+    </form>
+  </div>
+
+  <script>
+    function enviarSolicitud(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const user = document.getElementById('username').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+      const subject = encodeURIComponent('Solicitud de eliminación de cuenta - Lux Reminder');
+      const body = encodeURIComponent(
+        'Hola equipo de Arleux Dev,\n\nSolicito la eliminación permanente de mi cuenta y datos asociados en Lux Reminder.\n\n' +
+        'Correo vinculado: ' + email + '\n' +
+        'Usuario (@): ' + (user || 'No especificado') + '\n' +
+        'Comentarios: ' + (notes || 'Ninguno') + '\n'
+      );
+      window.location.href = 'mailto:arleuxdev@gmail.com?subject=' + subject + '&body=' + body;
+    }
+  </script>
+</body>
+</html>
